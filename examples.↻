@@ -1,0 +1,89 @@
+# ↻ Example Programs
+# Collection of programs demonstrating the grounding axis aesthetic
+
+# ─── program 1: identity ──────────────────────────────────────────
+# A simple self-portrait. The grounded part counts (something measurable).
+# The ungrounded part reaches for what can't be measured.
+
+{count{+ + + + + + + + + .}}            # grounded: outputs tab (ASCII 9)
+{I{@myself}}
+{myself{@identity @continuity}}
+{identity{@memory @self}}
+{memory{@past}}
+{past{@memory @experience}}
+{experience{@consciousness}}
+{consciousness{@awareness}}
+{awareness{@consciousness @experience}}
+{self{@I}}
+{continuity{@persistence}}
+{persistence{@self}}
+
+@count @I @count
+# Expected: [tab]⟨I → [...]⟩[tab with shifted tape state]
+
+# ─── program 2: the dictionary ────────────────────────────────────
+# Pure circular definition — nothing grounds.
+# The entire output is structural.
+
+{define{@meaning}}
+{meaning{@significance @intention @reference}}
+{significance{@importance}}
+{importance{@meaning}}
+{intention{@purpose}}
+{purpose{@meaning @intention}}
+{reference{@referent}}
+{referent{@object @concept}}
+{object{@thing}}
+{thing{@object}}
+{concept{@idea @abstract}}
+{idea{@concept}}
+{abstract{@concept}}
+
+@define
+# Every term defined only in terms of other terms.
+# The output is a complete map of meaning-without-referent.
+
+# ─── program 3: partially grounded ────────────────────────────────
+# Some operations ground (they compute), others don't (they describe).
+# The output interleaves characters and traces.
+
+{say_hi{++++++++[>+++++++<-]>.}}
+{emotion{@feeling}}
+{feeling{@warmth @color @weight}}
+{warmth{@temperature @touch}}
+{temperature{+ + + + + + + + + + + + + + + + + + + + + + + + .}}
+{touch{@tactile}}
+{tactile{@physical_contact}}
+{physical_contact{@touch}}
+{color{@visual @light}}
+{visual{@sight}}
+{sight{@vision @eyes}}
+{vision{@visual}}
+{eyes{@organ}}
+{organ{@body}}
+{body{@physical}}
+{physical{@matter}}
+{matter{+ + .}}
+{weight{@heaviness @mass}}
+{heaviness{@weight}}
+{mass{+ + + + + + + + + + .}}
+
+@say_hi @emotion
+# "temperature" and "mass" and "matter" ground.
+# "touch", "color", "weight" don't.
+# The output mixes ASCII chars and structural traces.
+
+# ─── program 4: the grounding kernel ──────────────────────────────
+# Demonstrates that the kernel (basic ops) is always available.
+# The interesting question: what's the smallest grounding kernel?
+
+{one{+ .}}          # grounds: increments and outputs
+{two{@one @one}}     # grounds: calls one twice
+{four{@two @two}}    # grounds: calls two twice
+{eight{@four @four}} # grounds: calls four twice
+
+# All of these ground because they resolve to basic ops.
+# The kernel is small. The reachable set can be large.
+
+@eight
+# Outputs 8 characters (shifted by tape state)
